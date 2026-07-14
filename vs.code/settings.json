@@ -1,0 +1,9 @@
+{
+    "editor.fontSize" : 20,
+    "window.zoomLevel" : 2,
+    "terminal.integrated.fontSize" : 20,
+    "[blade]": {
+        "editor.defaultFormatter": "onecentlin.laravel-blade"
+    },
+    "laravel-goto-view.quickJump": true
+}
