@@ -111,6 +111,21 @@
       left: 50%;
       transform: translate(-50%, -50%);
     }
+    @media (min-width: 1200px) {
+        /* Ketika class 'mini-sidebar' aktif pada wrapper */
+        .page-wrapper.mini-sidebar .left-sidebar {
+            left: -270px; /* Sembunyikan sidebar ke kiri */
+            transition: all 0.3s ease;
+        }
+        .page-wrapper.mini-sidebar .body-wrapper {
+            margin-left: 0 !important; /* Lebarkan konten utama */
+            transition: all 0.3s ease;
+        }
+        /* Transisi halus saat membuka kembali */
+        .page-wrapper .left-sidebar, .page-wrapper .body-wrapper {
+            transition: all 0.3s ease;
+        }
+    }
 </style>
 
 <body>
@@ -157,22 +172,16 @@
       <!--  Header Start -->
       <header class="app-header">
         <nav class="navbar navbar-expand-lg navbar-light">
-          {{-- <ul class="navbar-nav">
-            <li class="nav-item d-block d-xl-none">
-              <a class="nav-link sidebartoggler nav-icon-hover" id="headerCollapse" href="javascript:void(0)">
-                <i class="ti ti-menu-2"></i>
-              </a>
-            </li>
+          <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link nav-icon-hover" href="javascript:void(0)">
-                <i class="ti ti-bell-ringing"></i>
-                <div class="notification bg-primary rounded-circle"></div>
+              <a class="nav-link sidebartoggler nav-icon-hover" id="headerCollapse" href="javascript:void(0)">
+                <i class="ti ti-menu-2" style="font-size: 1.5rem;"></i>
               </a>
             </li>
-          </ul> --}}
+          </ul>
+          
           <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
             <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
-            
               <li class="nav-item dropdown">
                 <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
                   aria-expanded="false">
@@ -195,9 +204,8 @@
                     <div>
                       <form action="{{ route('logout') }}" method="POST" style="display: block; width: 100%;">
                         @csrf
-                      <button type="submit"  class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</button>
+                        <button type="submit"  class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</button>
                       </form>
-                      
                     </div>
                   </div>
                 </div>
@@ -217,6 +225,24 @@
   <script src="{{ asset('template') }}/assets/js/sidebarmenu.js"></script>
   <script src="{{ asset('template') }}/assets/js/app.min.js"></script>
   <script src="{{ asset('template') }}/assets/libs/simplebar/dist/simplebar.js"></script>
+  <script>
+    $(function () {
+      $("#headerCollapse").on("click", function () {
+        // Jika ukuran layar di bawah 1199px (Mobile/Tablet)
+        if ($(window).width() < 1200) {
+          $("#main-wrapper").toggleClass("show-sidebar");
+        } else { 
+          // Jika ukuran layar desktop (Layar Besar)
+          $("#main-wrapper").toggleClass("mini-sidebar");
+        }
+      });
+
+      // Tombol silang (X) di mobile untuk menutup kembali
+      $("#sidebarCollapse").on("click", function () {
+        $("#main-wrapper").removeClass("show-sidebar");
+      });
+    });
+  </script>
   @stack('js')
 </body>
 
